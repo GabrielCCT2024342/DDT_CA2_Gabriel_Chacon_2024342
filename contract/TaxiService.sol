@@ -80,4 +80,22 @@ contract TaxiService{
         //updates the ride status
         ride.status = rideStatus.Accepted;
     }
+
+    function confirmRiderID(uint256 rideID) external{
+        Ride storage ride = rides[rideID];
+
+        require(ride.status == rideStatus.Accepted, "Ride is not awaiting identity confirmation");
+        require(msg.sender == ride.driver, "Only driver can confirm rider identity");
+
+        ride.riderIDConfirmed = true;
+    }
+
+    function confirmDriverID(uint256 rideID) external{
+        Ride storage ride =rides[rideID];
+
+        require(ride.status == rideStatus.Accepted, "Ride is not awaiting identity confirmation");
+        require(msg.sender == ride.rider, "Only rider can confirm driver identity");
+
+        ride.driverIDConfirmed = true;
+    }
 }
