@@ -4,7 +4,7 @@ pragma solidity ^0.8.34;
 contract TaxiService{
 
     //used to store all data related to a ride
-    struct ride{
+    struct Ride{
         //identifies a unique ride
         uint256 rideID;
         //address of the person requesting the ride
@@ -21,7 +21,7 @@ contract TaxiService{
     }
 
     //stores all rides
-    mapping(uint256 => ride) public rides;
+    mapping(uint256 => Ride) public rides;
 
     //default starts at 0, used to assign ride ids
     uint256 public nextRideID;
@@ -35,7 +35,7 @@ contract TaxiService{
         uint rideID = nextRideID;
 
         //creates a new ride object
-        rides[rideID] = ride({
+        rides[rideID] = Ride({
             //uses the previously assigned id
             rideID: rideID,
             //the address of the user requesting the ride is saved as the rider
@@ -56,5 +56,9 @@ contract TaxiService{
 
         //used in the hypothetical app
         return rideID;
+    }
+
+    function acceptRide(uint256 rideID) external{
+        Ride storage ride = rides[rideID];
     }
 }

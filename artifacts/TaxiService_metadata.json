@@ -6,6 +6,19 @@
 	"output": {
 		"abi": [
 			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "rideID",
+						"type": "uint256"
+					}
+				],
+				"name": "acceptRide",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
 				"inputs": [],
 				"name": "nextRideID",
 				"outputs": [
@@ -109,11 +122,11 @@
 	},
 	"sources": {
 		"contract/TaxiService.sol": {
-			"keccak256": "0xdb089a316382672af00ab8fe60cc0a475f2555cf769ddd5841bef598be5b48b5",
+			"keccak256": "0x352af1b6e414ae69910c09751ed74c70e0820a410da68d9929e7fa805a9f9c23",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://6bde0843c9bb16e5cf7f42f83223a0c696bc1ce54a4efbc7cf0519fb840d97af",
-				"dweb:/ipfs/QmexQFChVeSfJHkQWY45yTFZqCekrCcU7gRGfgNG2hbi5L"
+				"bzz-raw://41b58ec33cf82c6fd29f5e68955ee78ce3870e3c38f082166717331d3c91be70",
+				"dweb:/ipfs/QmPpBghAzmrHuLm8KP7HWdnA6JJkdZsPzsB6oBdka8VaRw"
 			]
 		}
 	},
