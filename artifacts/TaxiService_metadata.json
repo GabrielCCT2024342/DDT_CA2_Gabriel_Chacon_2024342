@@ -75,9 +75,9 @@
 						"type": "uint256"
 					},
 					{
-						"internalType": "string",
+						"internalType": "enum TaxiService.rideStatus",
 						"name": "status",
-						"type": "string"
+						"type": "uint8"
 					},
 					{
 						"internalType": "bool",
@@ -122,11 +122,11 @@
 	},
 	"sources": {
 		"contract/TaxiService.sol": {
-			"keccak256": "0x352af1b6e414ae69910c09751ed74c70e0820a410da68d9929e7fa805a9f9c23",
+			"keccak256": "0x5cb4a68225577ccf362a6125610ab4d4988566824ec347ca4f91c8dc9617617b",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://41b58ec33cf82c6fd29f5e68955ee78ce3870e3c38f082166717331d3c91be70",
-				"dweb:/ipfs/QmPpBghAzmrHuLm8KP7HWdnA6JJkdZsPzsB6oBdka8VaRw"
+				"bzz-raw://46d567646cb4430d53998b1fbc01748ef355ac2d58f9a0d4b4dc65cc0987d25d",
+				"dweb:/ipfs/QmNmh3kSGGbYhH6HTxAVNAJkt5DAiaXCwdViNhJ3vdkBZu"
 			]
 		}
 	},

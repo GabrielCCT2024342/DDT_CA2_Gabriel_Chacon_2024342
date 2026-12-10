@@ -3,6 +3,13 @@ pragma solidity ^0.8.34;
 
 contract TaxiService{
 
+    enum rideStatus{
+        Pending,
+        Accepted,
+        InProgress,
+        Completed
+    }
+
     //used to store all data related to a ride
     struct Ride{
         //identifies a unique ride
@@ -14,7 +21,7 @@ contract TaxiService{
         //amount being paid at the end of the ride (Decided by the app in the future)
         uint256 fare;
         //to keep track of the status of the ride
-        string status;
+        rideStatus status;
         //both of these bool are used to confirm the identity of the parties involved
         bool riderIDConfirmed;
         bool driverIDConfirmed;
@@ -45,7 +52,7 @@ contract TaxiService{
             //stores the price of the ride
             fare: msg.value,
             //sets the status as pending
-            status: "Pending",
+            status: rideStatus.Pending,
             //sets both bools as false in preparation for the confirmation later
             riderIDConfirmed: false,
             driverIDConfirmed: false
