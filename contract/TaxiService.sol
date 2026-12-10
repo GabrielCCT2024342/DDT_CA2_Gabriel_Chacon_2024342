@@ -65,7 +65,19 @@ contract TaxiService{
         return rideID;
     }
 
+    //driver accepts a ride waiting fo approval
     function acceptRide(uint256 rideID) external{
+        //opens the ride associated to the rideID
         Ride storage ride = rides[rideID];
+
+        //checks if the ride is waiting to be accepted
+        require(ride.status == rideStatus.Pending, "Ride is not waiting to be accepted");
+        //checks if the rider and driver have the same address
+        require(msg.sender != ride.rider, "Rider cannot be the same as driver");
+        
+        //sets the driver address from the 0x000... to the one that accepted the ride
+        ride.driver = payable(msg.sender);
+        //updates the ride status
+        ride.status = rideStatus.Accepted;
     }
 }
