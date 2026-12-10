@@ -1,0 +1,13 @@
+{
+  "contract/contract.sol": {
+    "__sources__": {}
+  },
+  "contract/TaxiService.sol": {
+    "__sources__": {
+      "contract/TaxiService.sol": {
+        "content": "//SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.34;\r\n\r\ncontract TaxiService{\r\n\r\n    struct ride{\r\n        uint256 rideID;\r\n        address payable rider;\r\n        address payable driver;\r\n        uint256 fare;\r\n        string status;\r\n        bool riderIDConfirmed;\r\n        bool driverIDConfirmed;\r\n    }\r\n\r\n    mapping(uint256 => ride) public rides;\r\n\r\n    uint256 public nextRideID;\r\n}\r\n",
+        "file": "contract/TaxiService.sol"
+      }
+    }
+  }
+}

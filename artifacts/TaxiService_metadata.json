@@ -1,0 +1,45 @@
+{
+	"compiler": {
+		"version": "0.8.34+commit.80d5c536"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contract/TaxiService.sol": "TaxiService"
+		},
+		"evmVersion": "osaka",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contract/TaxiService.sol": {
+			"keccak256": "0x0e0590e1161411d759cd9227fa799500daab1ce50ec0233aa8f2696d5fe38a9f",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://308869e96f4e46233b59a850296e923be4f64ccd357e9df6ba9fc8fbe10fc6aa",
+				"dweb:/ipfs/QmcsYr9ivPAYxzwhamEJs99k8c7MG4TUnoF5FchW8G4jHD"
+			]
+		}
+	},
+	"version": 1
+}
