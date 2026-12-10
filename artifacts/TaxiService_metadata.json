@@ -4,7 +4,83 @@
 	},
 	"language": "Solidity",
 	"output": {
-		"abi": [],
+		"abi": [
+			{
+				"inputs": [],
+				"name": "nextRideID",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "requestRide",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "rides",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "rideID",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address payable",
+						"name": "rider",
+						"type": "address"
+					},
+					{
+						"internalType": "address payable",
+						"name": "driver",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "fare",
+						"type": "uint256"
+					},
+					{
+						"internalType": "string",
+						"name": "status",
+						"type": "string"
+					},
+					{
+						"internalType": "bool",
+						"name": "riderIDConfirmed",
+						"type": "bool"
+					},
+					{
+						"internalType": "bool",
+						"name": "driverIDConfirmed",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
 		"devdoc": {
 			"kind": "dev",
 			"methods": {},
@@ -33,11 +109,11 @@
 	},
 	"sources": {
 		"contract/TaxiService.sol": {
-			"keccak256": "0x0e0590e1161411d759cd9227fa799500daab1ce50ec0233aa8f2696d5fe38a9f",
+			"keccak256": "0xdb089a316382672af00ab8fe60cc0a475f2555cf769ddd5841bef598be5b48b5",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://308869e96f4e46233b59a850296e923be4f64ccd357e9df6ba9fc8fbe10fc6aa",
-				"dweb:/ipfs/QmcsYr9ivPAYxzwhamEJs99k8c7MG4TUnoF5FchW8G4jHD"
+				"bzz-raw://6bde0843c9bb16e5cf7f42f83223a0c696bc1ce54a4efbc7cf0519fb840d97af",
+				"dweb:/ipfs/QmexQFChVeSfJHkQWY45yTFZqCekrCcU7gRGfgNG2hbi5L"
 			]
 		}
 	},
