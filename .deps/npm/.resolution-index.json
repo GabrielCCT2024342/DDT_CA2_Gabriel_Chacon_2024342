@@ -5,7 +5,7 @@
   "contract/TaxiService.sol": {
     "__sources__": {
       "contract/TaxiService.sol": {
-        "content": "//SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.34;\r\n\r\ncontract TaxiService{\r\n\r\n    struct ride{\r\n        uint256 rideID;\r\n        address payable rider;\r\n        address payable driver;\r\n        uint256 fare;\r\n        string status;\r\n        bool riderIDConfirmed;\r\n        bool driverIDConfirmed;\r\n    }\r\n\r\n    mapping(uint256 => ride) public rides;\r\n\r\n    uint256 public nextRideID;\r\n}\r\n",
+        "content": "//SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.34;\r\n\r\ncontract TaxiService{\r\n\r\n    struct ride{\r\n        uint256 rideID;\r\n        address payable rider;\r\n        address payable driver;\r\n        uint256 fare;\r\n        string status;\r\n        bool riderIDConfirmed;\r\n        bool driverIDConfirmed;\r\n    }\r\n\r\n    mapping(uint256 => ride) public rides;\r\n\r\n    uint256 public nextRideID;\r\n\r\n    function requestRide() external payable returns(uint256){\r\n        require(msg.value > 0, \"Fare must be more than 0\");\r\n\r\n        uint rideID = nextRideID;\r\n\r\n        rides[rideID] = ride({\r\n            rideID: rideID,\r\n            rider: payable(msg.sender),\r\n            driver: payable(address(0)),\r\n            fare: msg.value,\r\n            status: \"Pending\",\r\n            riderIDConfirmed: false,\r\n            driverIDConfirmed: false\r\n        });\r\n\r\n        nextRideID++;\r\n\r\n        return rideID;\r\n    }\r\n}\r\n",
         "file": "contract/TaxiService.sol"
       }
     }
