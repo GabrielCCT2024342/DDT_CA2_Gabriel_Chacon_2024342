@@ -81,21 +81,46 @@ contract TaxiService{
         ride.status = rideStatus.Accepted;
     }
 
+    //driver confirms identity of rider
     function confirmRiderID(uint256 rideID) external{
+        //opens the ride associated to the rideID
         Ride storage ride = rides[rideID];
 
+        //checks that the ride is awaiting confirmation
         require(ride.status == rideStatus.Accepted, "Ride is not awaiting identity confirmation");
+        //checks that the person confirming the riders identity is the driver
         require(msg.sender == ride.driver, "Only driver can confirm rider identity");
 
+        //sets the bool as true
         ride.riderIDConfirmed = true;
+
+        //call the function to check if the other confirmation has been completed
+        checkIDConfirmation(ride);
     }
 
+    //rider confirms identity of driver
     function confirmDriverID(uint256 rideID) external{
+        //opens the ride associated to the rideID
         Ride storage ride =rides[rideID];
 
+        //checks that the ride is awaiting confirmation
         require(ride.status == rideStatus.Accepted, "Ride is not awaiting identity confirmation");
+        //checks that the person confirming the drivers identity is the rider
         require(msg.sender == ride.rider, "Only rider can confirm driver identity");
 
+        //sets the bool as true
         ride.driverIDConfirmed = true;
+
+        //call the function to check if the other confirmation has been completed
+        checkIDConfirmation(ride);
+    }
+
+    //checks that both parties have been confirmed to start the next step of the ride
+    function checkIDConfirmation(Ride storage ride) private{
+        //if both confirmations are true
+        if(ride.driverIDConfirmed && ride.riderIDConfirmed){
+            //set the ride status as in progress
+            ride.status = rideStatus.InProgress;
+        }
     }
 }
