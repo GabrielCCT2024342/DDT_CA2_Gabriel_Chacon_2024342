@@ -124,19 +124,28 @@ contract TaxiService{
         }
     }
 
+    //Completes the ride
     function completeRide(uint256 rideID) external{
+        //opens the ride associated to the rideID
         Ride storage ride = rides[rideID];
 
+        //Only the app that the driver uses can finish the ride
+        //The plan would be for the app to automaically detect it has finished and call this function
         require(msg.sender == ride.driver, "Only driver side can complete ride");
+        //Checks that the ride is currently in progress
         require(ride.status == rideStatus.InProgress, "Ride is not in progress");
 
+        //updates the status to completed
         ride.status = rideStatus.Completed;
 
+        //variables used for readibility of later call
         uint256 payment = ride.fare;
         address payable driver = ride.driver;
 
+        //only stores the result of the bool returned by call
         (bool success, ) = driver.call{value: payment}("");
 
+        //used so that if payment fails a message is sent
         require(success, "Payment failed");
     }
 }
