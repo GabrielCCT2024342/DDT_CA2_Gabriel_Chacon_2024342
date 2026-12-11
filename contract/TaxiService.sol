@@ -49,6 +49,41 @@ contract TaxiService{
         locked = false;
     }
 
+    //events added for better monitoring from the future app
+
+    event rideRequested(
+        uint256 indexed rideID,
+        address indexed rider,
+        uint256 fare
+    );
+
+    event rideAccepted(
+        uint256 indexed rideID,
+        address indexed driver
+    );
+
+    event IDConfirmed(
+        uint256 indexed rideID,
+        address indexed party
+    );
+
+    event rideStarted(
+        uint256 indexed rideID
+    );
+
+    event rideCompleted(
+        uint256 indexed rideID,
+        address indexed rider,
+        address indexed driver,
+        uint256 fare
+    );
+
+    event rideCancelled(
+        uint256 indexed rideID,
+        address indexed rider,
+        uint256 refund
+    );
+
     //rider requests a ride and pays the fare
     function requestRide() external payable returns(uint256){
         //checks that the fare is bigger than 0
@@ -77,6 +112,9 @@ contract TaxiService{
         //advances to the next ride id
         nextRideID++;
 
+        //sends event
+        emit rideRequested(rideID, msg.sender, msg.value);
+
         //used in the hypothetical app
         return rideID;
     }
@@ -95,6 +133,9 @@ contract TaxiService{
         ride.driver = payable(msg.sender);
         //updates the ride status
         ride.status = rideStatus.Accepted;
+
+        //sends event
+        emit rideAccepted(rideID, msg.sender);
     }
 
     //driver confirms identity of rider
@@ -109,6 +150,9 @@ contract TaxiService{
 
         //sets the bool as true
         ride.riderIDConfirmed = true;
+
+        //sends event
+        emit IDConfirmed(rideID, msg.sender);
 
         //call the function to check if the other confirmation has been completed
         checkIDConfirmation(ride);
@@ -127,6 +171,9 @@ contract TaxiService{
         //sets the bool as true
         ride.driverIDConfirmed = true;
 
+        //sends event
+        emit IDConfirmed(rideID, msg.sender);
+
         //call the function to check if the other confirmation has been completed
         checkIDConfirmation(ride);
     }
@@ -137,6 +184,9 @@ contract TaxiService{
         if(ride.driverIDConfirmed && ride.riderIDConfirmed){
             //set the ride status as in progress
             ride.status = rideStatus.InProgress;
+
+            //sends event
+            emit rideStarted(ride.rideID);
         }
     }
 
@@ -163,6 +213,9 @@ contract TaxiService{
 
         //used so that if payment fails a message is sent
         require(success, "Payment failed");
+
+        //sends event
+        emit rideCompleted(rideID, ride.rider, driver, payment);
     }
 
     //cancels the ride
@@ -188,6 +241,8 @@ contract TaxiService{
         //used so that if payment fails a message is sent
         require(success, "Refund failed");
 
+        //sends event
+        emit rideCancelled(rideID, rider, refund);
     }
 
     //returns the status of a ride
