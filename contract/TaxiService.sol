@@ -34,6 +34,21 @@ contract TaxiService{
     //default starts at 0, used to assign ride ids
     uint256 public nextRideID;
 
+    //used to prevent transaction being repeated multiple times
+    bool private locked;
+
+    //reentrancy attacks try to repeatedly trigger a function, in this case to drain money
+    modifier antiReentrancy(){
+        //checks that it is not locked
+        require(!locked, "Transaction already in progress");
+        //locks the transaction
+        locked = true;
+        //runs the function
+        _;
+        //unlocks the transaction
+        locked = false;
+    }
+
     //rider requests a ride and pays the fare
     function requestRide() external payable returns(uint256){
         //checks that the fare is bigger than 0
@@ -126,7 +141,7 @@ contract TaxiService{
     }
 
     //finishes the ride
-    function completeRide(uint256 rideID) external{
+    function completeRide(uint256 rideID) external antiReentrancy{
         //opens the ride associated to the rideID
         Ride storage ride = rides[rideID];
 
@@ -151,7 +166,7 @@ contract TaxiService{
     }
 
     //cancels the ride
-    function cancelRide(uint256 rideID) external{
+    function cancelRide(uint256 rideID) external antiReentrancy{
         //opens the ride associated to the rideID
         Ride storage ride = rides[rideID];
 

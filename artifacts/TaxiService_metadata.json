@@ -193,11 +193,11 @@
 	},
 	"sources": {
 		"contract/TaxiService.sol": {
-			"keccak256": "0xb34e83d1b48f2123d5f968591258dc3db74bd9f6946d74139d65ee655a8438b4",
+			"keccak256": "0x9e9599a6e36aa6d5554989c6eaafb43124cadbf2c4ed7c10e033820ab4784817",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://64973c109441f86cef6cc9c3bde3fdc8a5ff323a7011a266474dcf1888258b9e",
-				"dweb:/ipfs/QmPS9QRqSWM5se43QgzzMbNdBZ7HQVbpqvmFnqSXhHPaJ4"
+				"bzz-raw://4f2d0de7874c692aa523e8259fecf233c1261cb50786953019db76124133d4a2",
+				"dweb:/ipfs/QmQHo4qFBtUga6cNxAZGQf9DbHnwy36LpCZWejqTZCz8YK"
 			]
 		}
 	},
