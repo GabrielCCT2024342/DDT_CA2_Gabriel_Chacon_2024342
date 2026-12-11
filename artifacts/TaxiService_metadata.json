@@ -26,6 +26,19 @@
 						"type": "uint256"
 					}
 				],
+				"name": "cancelRide",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "rideID",
+						"type": "uint256"
+					}
+				],
 				"name": "completeRide",
 				"outputs": [],
 				"stateMutability": "nonpayable",
@@ -55,6 +68,25 @@
 				"name": "confirmRiderID",
 				"outputs": [],
 				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "rideID",
+						"type": "uint256"
+					}
+				],
+				"name": "getRideStatus",
+				"outputs": [
+					{
+						"internalType": "enum TaxiService.rideStatus",
+						"name": "",
+						"type": "uint8"
+					}
+				],
+				"stateMutability": "view",
 				"type": "function"
 			},
 			{
@@ -161,11 +193,11 @@
 	},
 	"sources": {
 		"contract/TaxiService.sol": {
-			"keccak256": "0xf340f137d4e41ace8330e5a1c5b62dee1ac52d4e24df659a837cdf0c2e49a6f6",
+			"keccak256": "0xb34e83d1b48f2123d5f968591258dc3db74bd9f6946d74139d65ee655a8438b4",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://0835a0b46fe1ee6cd1dbc3e8749fd95b439aa0e8fbb576391d361a6a9ab7d127",
-				"dweb:/ipfs/QmaCSpXMR8UYTDDkxGFz2KAUAYobkVfLNbxF4ciVrQCC5F"
+				"bzz-raw://64973c109441f86cef6cc9c3bde3fdc8a5ff323a7011a266474dcf1888258b9e",
+				"dweb:/ipfs/QmPS9QRqSWM5se43QgzzMbNdBZ7HQVbpqvmFnqSXhHPaJ4"
 			]
 		}
 	},

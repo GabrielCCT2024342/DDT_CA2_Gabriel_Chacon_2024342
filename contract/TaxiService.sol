@@ -7,7 +7,8 @@ contract TaxiService{
         Pending,
         Accepted,
         InProgress,
-        Completed
+        Completed,
+        Cancelled
     }
 
     //used to store all data related to a ride
@@ -124,15 +125,15 @@ contract TaxiService{
         }
     }
 
-    //Completes the ride
+    //finishes the ride
     function completeRide(uint256 rideID) external{
         //opens the ride associated to the rideID
         Ride storage ride = rides[rideID];
 
-        //Only the app that the driver uses can finish the ride
-        //The plan would be for the app to automaically detect it has finished and call this function
+        //only the app that the driver uses can finish the ride
+        //the plan would be for the app to automaically detect it has finished and call this function
         require(msg.sender == ride.driver, "Only driver side can complete ride");
-        //Checks that the ride is currently in progress
+        //checks that the ride is currently in progress
         require(ride.status == rideStatus.InProgress, "Ride is not in progress");
 
         //updates the status to completed
@@ -147,6 +148,31 @@ contract TaxiService{
 
         //used so that if payment fails a message is sent
         require(success, "Payment failed");
+    }
+
+    //cancels the ride
+    function cancelRide(uint256 rideID) external{
+        //opens the ride associated to the rideID
+        Ride storage ride = rides[rideID];
+
+        //checks that the rider is the one trying to cancel
+        require(msg.sender == ride.rider, "Only rider can cancel ride");
+        //checks that the ride hasn't moved past the pending stage
+        require(ride.status == rideStatus.Pending, "Ride can no longer be cancelled");
+
+        //sets the ride as cancelled
+        ride.status = rideStatus.Cancelled;
+
+        //variables used for readibility of later call
+        uint256 refund = ride.fare;
+        address payable rider = ride.rider;
+
+        //only stores the result of the bool returned by call
+        (bool success, ) = rider.call{value: refund}("");
+
+        //used so that if payment fails a message is sent
+        require(success, "Refund failed");
+
     }
 
     //returns the status of a ride
