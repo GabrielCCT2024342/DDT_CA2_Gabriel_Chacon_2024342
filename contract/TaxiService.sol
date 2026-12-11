@@ -123,4 +123,20 @@ contract TaxiService{
             ride.status = rideStatus.InProgress;
         }
     }
+
+    function completeRide(uint256 rideID) external{
+        Ride storage ride = rides[rideID];
+
+        require(msg.sender == ride.driver, "Only driver side can complete ride");
+        require(ride.status == rideStatus.InProgress, "Ride is not in progress");
+
+        ride.status = rideStatus.Completed;
+
+        uint256 payment = ride.fare;
+        address payable driver = ride.driver;
+
+        (bool success, ) = driver.call{value: payment}("");
+
+        require(success, "Payment failed");
+    }
 }
