@@ -148,4 +148,10 @@ contract TaxiService{
         //used so that if payment fails a message is sent
         require(success, "Payment failed");
     }
+
+    //returns the status of a ride
+    //to be used by the app to display for rider and driver
+    function getRideStatus(uint256 rideID) external view returns (rideStatus){
+        return rides[rideID].status;
+    }
 }
